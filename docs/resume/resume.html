@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Krishna Sai Srinivas Venigalla - Resume</title>
+<!--
+  Source of truth for public/resume.pdf. Every line is taken from
+  lib/data.ts, the user's profile notes, or the user's own BMO resume
+  (resumes/bmo_resume.html). Project numbers are the published verification
+  results shown on the portfolio case pages. Rebuild the PDF with:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+    --no-pdf-header-footer --print-to-pdf=public/resume.pdf docs/resume/resume.html
+-->
+<style>
+@page { size: Letter; margin: 0.38in 0.48in; }
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 9pt; line-height: 1.22; color: #111; margin: 0; }
+h1 { font-size: 19pt; margin: 0 0 3px; letter-spacing: 0.4px; }
+.contact { font-size: 9pt; margin-bottom: 6px; }
+.contact a { color: #111; text-decoration: none; }
+h2 { font-size: 10.4pt; margin: 9px 0 4px; border-bottom: 1.2px solid #111; padding-bottom: 1px; text-transform: uppercase; letter-spacing: 0.6px; }
+.row { display: flex; justify-content: space-between; gap: 12px; font-weight: bold; margin-top: 5px; }
+.row .when { font-weight: normal; white-space: nowrap; color: #111; text-decoration: none; }
+.stack { font-weight: normal; font-style: italic; }
+ul { margin: 2px 0 0 15px; padding: 0; }
+li { margin: 0 0 2px; }
+p { margin: 2px 0; }
+.skills p { margin: 1px 0; }
+</style>
+</head>
+<body>
+<h1>KRISHNA SAI SRINIVAS VENIGALLA</h1>
+<div class="contact">
+  Software Engineer, Backend / AI / Data · Jersey City, NJ ·
+  <a href="mailto:sriniusvenigalla@gmail.com">sriniusvenigalla@gmail.com</a> ·
+  <a href="https://linkedin.com/in/srinivas-venigalla-skywalker">linkedin.com/in/srinivas-venigalla-skywalker</a> ·
+  <a href="https://github.com/srini1998">github.com/srini1998</a> ·
+  <a href="https://my-portfolio-three-omega-46.vercel.app">my-portfolio-three-omega-46.vercel.app</a>
+</div>
+
+<h2>Summary</h2>
+<p>Software engineer with an MS in Computer Science from Stevens Institute of Technology (Jan 2026) and four years of Java and Python backend engineering at Accenture. I build backend, AI and data systems and verify them with independent checks: 19 projects with live demos, including a voice agent, a Supabase reliability suite, rate limiting and gateway labs, and RAG and LLM evaluation tools.</p>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+<p><b>Languages:</b> Python, Java, SQL, TypeScript, JavaScript, C, C++</p>
+<p><b>Backend &amp; Data:</b> FastAPI, Java EE, REST APIs, PostgreSQL, Supabase, Redis (Lua), SQLite FTS5, OLAP, circuit breakers, rate limiting</p>
+<p><b>AI / ML:</b> RAG (BM25, reranking), LLM evaluation, voice agents (LiveKit), PyTorch, BERT, Hugging Face, scikit-learn, MLflow</p>
+<p><b>Tooling:</b> Docker, GitHub Actions, CI/CD, Vercel, Grafana, Prometheus, Selenium, BDD/Cucumber, Postman, Git, JIRA</p>
+</div>
+
+<h2>Experience</h2>
+<div class="row"><span>Research Assistant, Stevens Institute of Technology, Hoboken, NJ</span><span class="when">May 2025 - Aug 2025</span></div>
+<ul>
+<li>Worked with Prof. Hao Wang on the NDIF research project, collecting and analyzing large-scale LLM model traces to extract performance metrics and prepare evaluations.</li>
+</ul>
+<div class="row"><span>Software Engineering Analyst, Accenture Pvt. Ltd., Hyderabad, India</span><span class="when">Aug 2020 - Jul 2024</span></div>
+<ul>
+<li>Led backend engineering for clients in education and retail, delivering scalable solutions under strict deadlines.</li>
+<li>Designed and deployed backend systems in Java EE and Python, improving reliability and scalability.</li>
+<li>Built automated UI and API test suites with Selenium and BDD-Cucumber, significantly reducing manual QA effort.</li>
+<li>Built data-driven features and worked in Agile teams on backend systems and automated testing frameworks.</li>
+</ul>
+<div class="row"><span>Intern, Inspire Infosol Pvt. Ltd., Hyderabad, India</span><span class="when">May 2019 - Jun 2019</span></div>
+<ul>
+<li>Designed and developed a career recommendation chatbot that helps students find interest-aligned career paths.</li>
+</ul>
+
+<h2>Selected Projects <span style="font-weight:normal;text-transform:none;letter-spacing:0">(live demo and case study for each on the portfolio; source or demo linked below)</span></h2>
+<div class="row"><span>Race Control <span class="stack">| Python, LiveKit, SQLite FTS5, Gemini</span></span><a class="when" href="https://race-control-f1.vercel.app">race-control-f1.vercel.app</a></div>
+<ul>
+<li>F1 phone agent that explains race moments, rules and history from a searchable knowledge base, with language switching mid-call.</li>
+<li>Recorded text exams: 45/45 race questions, 48/48 difficult-caller cases, 6/6 language switches; rules and general knowledge scored 26/43 in an earlier full run.</li>
+</ul>
+<div class="row"><span>Breakroom <span class="stack">| Supabase, Postgres, TypeScript, React</span></span><a class="when" href="https://github.com/srini1998/breakroom-workbench">github.com/srini1998/breakroom-workbench</a></div>
+<ul>
+<li>Supabase reliability suite: tenant permissions, retry-safe rentals, owned-data cleanup, reviewed CSV imports and Realtime checks.</li>
+<li>Public CI: 42/42 checks passing with 0 skips on a disposable Supabase instance, plus six desktop and mobile browser flows.</li>
+</ul>
+<div class="row"><span>Redis Rate Limiter and Distributed API Gateway <span class="stack">| Python, Lua, TypeScript</span></span><a class="when" href="https://github.com/srini1998/redis-rate-limiter">github.com/srini1998/redis-rate-limiter</a></div>
+<ul>
+<li>Six rate-limiting algorithms (including GCRA) on simulated traffic with skewed clocks, Redis logic tested with fakeredis: 59 Python and 12 Node tests, with 9 golden traces the TypeScript port must match on every build.</li>
+<li>Simulated gateway with weighted routing, retries and circuit breakers: 56 Python tests and 8/8 TypeScript parity cases.</li>
+</ul>
+<div class="row"><span>RAG Q&amp;A Pipeline and LLM Evaluation Harness <span class="stack">| TypeScript, BM25, reranking, SQuAD v2</span></span><a class="when" href="https://github.com/srini1998/rag-pipeline">github.com/srini1998/rag-pipeline</a></div>
+<ul>
+<li>RAG with a source span for every answer sentence, on 23 author-written held-out questions: Recall@5 88.9%, end-to-end accuracy 60.9%, abstention accuracy 82.6%.</li>
+<li>Harness that tests whether a prompt answers from the passage or guesses; all 300 saved answers reproduce exact match, token F1 and abstention values.</li>
+</ul>
+<div class="row"><span>Multi-Agent Code Generation System <span class="stack">| Python, HumanEval, Docker</span></span><a class="when" href="https://github.com/srini1998/multi-agent-codegen">github.com/srini1998/multi-agent-codegen</a></div>
+<ul>
+<li>Measured single-coder vs. multi-agent Python generation on all 164 HumanEval tasks with hidden tests: single coder 107/164, team 90/164, with unequal call budgets disclosed.</li>
+</ul>
+
+<h2>Education</h2>
+<div class="row"><span>MS in Computer Science, Stevens Institute of Technology, Hoboken, NJ</span><span class="when">Sep 2024 - Jan 2026</span></div>
+<p>Coursework: AI, machine learning, deep learning, distributed systems, database systems.</p>
+<div class="row"><span>BTech in Computer Science, Gitam University, Visakhapatnam, India</span><span class="when">Jun 2016 - Jun 2020</span></div>
+<p>Final-year project: music recommendation with RNNs on the KKBOX dataset. 2nd place, 24-hour state-level coding challenge; IEEE Student Branch member.</p>
+</body>
+</html>

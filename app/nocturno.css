@@ -1,0 +1,1716 @@
+/*
+ * Nocturno-inspired scene language for the portfolio.
+ * Inspiration, not a copy: full-bleed colour blocks per scene, halftone /
+ * striped backdrops, circular badges, a pill nav and short glitch cuts.
+ * The red here is the portfolio's own "signal red", not a drinks brand.
+ *
+ * Contrast pairings (WCAG AA, checked):
+ *   white #fbfbfa on red #c4161c   ~6.0:1 (badge, button hover)
+ *   white on ink #0e0e0d           ~18:1 (title bands)
+ *   white on cobalt #1f3fbf        ~8.2:1
+ *   ink #0e0e0d on mustard #e8b923 ~10:1
+ *   ink on green #3a9d5d           ~5.7:1
+ *   muted #b9b9b3 on ink           ~10:1
+ *   muted #4f4f4b on paper #f3f3f1 ~7.9:1
+ */
+
+.nx {
+  --nx-ink: #0e0e0d;
+  --nx-ink-2: #1a1a18;
+  --nx-paper: #f3f3f1;
+  --nx-white: #fbfbfa;
+  --nx-stone: #d9d9d4;
+  --nx-muted: #4f4f4b;
+  --nx-muted-dark: #b9b9b3;
+  --nx-red: #c4161c;
+  --nx-cobalt: #1f3fbf;
+  --nx-mustard: #e8b923;
+  --nx-green: #3a9d5d;
+  --nx-pad: clamp(20px, 5vw, 72px);
+  --nx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--nx-paper);
+  color: var(--nx-ink);
+  font-family: "Geist Variable", system-ui, sans-serif;
+}
+.nx main {
+  display: block;
+}
+.nx h1,
+.nx h2,
+.nx h3 {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.nx a:hover {
+  opacity: 1;
+}
+.nx :focus-visible {
+  outline: 3px solid var(--nx-mustard);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Chrome: skip link, wordmark, pill nav ---------- */
+.nx-skip {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 40;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--nx-white);
+  color: var(--nx-ink);
+  font-weight: 600;
+}
+.nx-skip:focus {
+  top: 16px;
+}
+.nx-wordmark {
+  position: fixed;
+  top: 18px;
+  left: var(--nx-pad);
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--nx-ink);
+  color: var(--nx-white);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  box-shadow: 0 0 0 1px rgb(251 251 250 / 0.18);
+}
+.nx-wordmark span {
+  font:
+    500 11px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--nx-muted-dark);
+}
+.nx-pill-nav {
+  position: fixed;
+  top: 18px;
+  right: var(--nx-pad);
+  z-index: 30;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--nx-ink);
+  box-shadow: 0 0 0 1px rgb(251 251 250 / 0.18);
+}
+.nx-pill-nav a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--nx-white);
+  font-size: 14px;
+  font-weight: 500;
+}
+.nx-pill-nav a:hover {
+  background: rgb(251 251 250 / 0.12);
+}
+.nx-pill-nav a[aria-current] {
+  background: var(--nx-white);
+  color: var(--nx-ink);
+}
+@media (max-width: 760px) {
+  .nx-pill-nav {
+    top: auto;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    right: 50%;
+    transform: translateX(50%);
+  }
+  .nx-pill-nav a {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .nx-wordmark {
+    top: 14px;
+  }
+}
+
+/* ---------- Scenes + glitch cut ---------- */
+.nx-scene {
+  position: relative;
+  overflow: clip;
+  scroll-margin-top: 0;
+}
+.nx-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, 100vh);
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(14 14 13 / 0.92) 0 2px,
+      transparent 2px 6px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 10%,
+      rgb(251 251 250 / 0.35) 45%,
+      transparent 80%
+    );
+}
+.nx-scene.nx-cut::after {
+  animation: nx-cut 280ms steps(1, end);
+}
+.nx-scene.nx-cut .nx-cut-title {
+  animation: nx-rgb 280ms steps(1, end);
+}
+@keyframes nx-cut {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 0 55% 0);
+    transform: translateX(-3%);
+  }
+  20% {
+    opacity: 1;
+    clip-path: inset(35% 0 30% 0);
+    transform: translateX(4%);
+  }
+  45% {
+    opacity: 0.9;
+    clip-path: inset(8% 0 78% 0);
+    transform: translateX(-1%);
+  }
+  70% {
+    opacity: 0.7;
+    clip-path: inset(72% 0 6% 0);
+    transform: translateX(2%);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes nx-rgb {
+  0% {
+    transform: translateX(-6px);
+    text-shadow:
+      4px 0 var(--nx-red),
+      -4px 0 var(--nx-cobalt);
+  }
+  33% {
+    transform: translateX(5px);
+    text-shadow:
+      -3px 0 var(--nx-red),
+      3px 0 var(--nx-cobalt);
+  }
+  66% {
+    transform: translateX(-2px);
+    text-shadow: 2px 0 var(--nx-red);
+  }
+  100% {
+    transform: none;
+    text-shadow: none;
+  }
+}
+
+/* ---------- Shared: bands, kicker, badges, CTAs ---------- */
+.nx-band {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  padding: 18px var(--nx-pad);
+}
+.nx-band-ink {
+  background: var(--nx-ink);
+  color: var(--nx-white);
+}
+.nx-band-title {
+  margin: 0;
+  font:
+    600 13px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.14em;
+}
+.nx-band a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.nx-kicker {
+  margin: 0 0 22px;
+  font:
+    600 12px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.14em;
+}
+.nx-badge {
+  display: inline-grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 132px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.15;
+  transition: transform 0.35s var(--nx-ease);
+}
+.nx-badge span:last-child {
+  font-size: 22px;
+}
+.nx-badge-red {
+  background: var(--nx-red);
+  color: var(--nx-white);
+}
+.nx-badge:hover {
+  transform: rotate(-8deg) scale(1.04);
+}
+.nx-badge:active {
+  transform: scale(0.97);
+}
+.nx-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 30px;
+  border-radius: 999px;
+  background: var(--nx-ink);
+  color: var(--nx-white);
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    transform 0.3s var(--nx-ease),
+    background 0.2s;
+}
+.nx-cta:hover {
+  background: var(--nx-red);
+}
+.nx-cta:active {
+  transform: translateY(1px) scale(0.99);
+}
+.nx-cta-red {
+  background: var(--nx-red);
+}
+.nx-cta-red:hover {
+  background: var(--nx-white);
+  color: var(--nx-ink);
+}
+.nx-text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* Halftone treatment: greyscale screenshot printed onto the scene colour,
+   with a dot screen on top. Hover or focus reveals the real interface. */
+.nx-halftone {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--tone, var(--nx-red));
+  isolation: isolate;
+}
+.nx-halftone img,
+.nx-halftone .technical-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  filter: grayscale(1) contrast(1.35) brightness(1.05);
+  mix-blend-mode: multiply;
+  transition:
+    filter 0.4s var(--nx-ease),
+    transform 0.6s var(--nx-ease);
+}
+.nx-halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+      circle,
+      rgb(14 14 13 / 0.38) 0.9px,
+      transparent 1.4px
+    )
+    0 0 / 5px 5px;
+  mix-blend-mode: multiply;
+  transition: opacity 0.4s;
+}
+.nx-halftone .product-preview {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+.nx-halftone .product-preview > span {
+  display: none;
+}
+.nx-halftone:hover img,
+.nx-halftone:focus-visible img,
+.nx-card:focus-within .nx-halftone img {
+  filter: none;
+  mix-blend-mode: normal;
+  transform: scale(1.03);
+}
+.nx-halftone:hover::after,
+.nx-halftone:focus-visible::after,
+.nx-card:focus-within .nx-halftone::after {
+  opacity: 0;
+}
+.nx-halftone .technical-art {
+  color: var(--nx-ink);
+  mix-blend-mode: normal;
+  filter: none;
+  padding: 8%;
+}
+
+/* ---------- Scene 1: hero ---------- */
+.nx-hero {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 40px;
+  padding: 120px var(--nx-pad) 56px;
+  background:
+    /* vertical scratch / grain streaks */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 41px,
+      rgb(251 251 250 / 0.035) 41px 42px,
+      transparent 42px 97px,
+      rgb(196 22 28 / 0.07) 97px 99px
+    ),
+    var(--nx-ink);
+  color: var(--nx-white);
+}
+.nx-hero .nx-kicker {
+  color: var(--nx-muted-dark);
+}
+.nx-hero-name {
+  display: grid;
+  font-size: clamp(46px, 7.6vw, 128px);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  padding-bottom: 0.04em;
+}
+.nx-dot {
+  color: var(--nx-red);
+  /* red on ink is decorative-size display text: ~3.2:1, AA large */
+}
+.nx-hero-line {
+  max-width: 30ch;
+  margin: 28px 0 12px;
+  font-size: clamp(19px, 1.9vw, 26px);
+  line-height: 1.35;
+  color: var(--nx-white);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nx-name-a {
+    animation: nx-rgb 320ms steps(1, end) 120ms backwards;
+  }
+}
+@media (max-width: 900px) {
+  .nx-hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding-top: 96px;
+    padding-bottom: 96px;
+    gap: 32px;
+  }
+  .nx-badge {
+    width: 112px;
+  }
+}
+
+/* ---------- Scene 2: featured carousel on a platform ---------- */
+.nx-featured {
+  background:
+    linear-gradient(to bottom, transparent 55%, var(--nx-ink) 92%),
+    radial-gradient(circle, rgb(14 14 13 / 0.55) 1px, transparent 1.6px) 0 0 /
+      6px 6px,
+    repeating-linear-gradient(90deg, var(--nx-ink) 0 22px, #3a3a37 22px 44px);
+  color: var(--nx-white);
+  padding-bottom: 72px;
+}
+.nx-featured .nx-band h2 {
+  font-size: clamp(36px, 6vw, 84px);
+  line-height: 1;
+}
+.nx-carousel {
+  position: relative;
+  padding-top: 56px;
+}
+.nx-track {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82vw, calc((100vw - 2 * var(--nx-pad) - 48px) / 3));
+  gap: 24px;
+  padding: 24px var(--nx-pad) 40px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--nx-pad);
+  scrollbar-width: none;
+  perspective: 1400px;
+  position: relative;
+  z-index: 1;
+}
+.nx-track::-webkit-scrollbar {
+  display: none;
+}
+.nx-track:focus-visible {
+  outline-offset: -6px;
+}
+.nx-carousel[data-enhanced] .nx-track {
+  cursor: grab;
+}
+.nx-carousel[data-dragging] .nx-track {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.nx-card {
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--nx-white);
+  color: var(--nx-ink);
+  transform-origin: 50% 100%;
+}
+.nx-tone-red {
+  --tone: var(--nx-red);
+}
+.nx-tone-cobalt {
+  --tone: var(--nx-cobalt);
+}
+.nx-tone-mustard {
+  --tone: var(--nx-mustard);
+}
+.nx-tone-green {
+  --tone: var(--nx-green);
+}
+.nx-tone-ink {
+  --tone: #8a8a84;
+}
+.nx-card-art {
+  aspect-ratio: 4 / 3;
+  border-bottom: 10px solid var(--tone);
+}
+.nx-card-body {
+  padding: 22px 24px 26px;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.nx-card-meta {
+  margin: 0;
+  font:
+    600 11px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nx-muted);
+}
+.nx-card h3 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1;
+}
+.nx-card-body > p:not(.nx-card-meta) {
+  margin: 0;
+  color: var(--nx-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.nx-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.nx-card-links a {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--nx-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.nx-card-links a:first-child {
+  background: var(--nx-ink);
+  color: var(--nx-white);
+}
+.nx-card-links a:hover {
+  background: var(--nx-red);
+  border-color: var(--nx-red);
+  color: var(--nx-white);
+}
+/* the poster platform the cards stand on */
+.nx-platform {
+  position: relative;
+  margin: -96px calc(var(--nx-pad) * 0.5) 0;
+  height: 132px;
+  background:
+    linear-gradient(var(--nx-stone), #c9c9c3 70%) top / 100% 112px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--nx-ink) 0 14px,
+        var(--nx-white) 14px 28px
+      )
+      bottom / 100% 20px no-repeat;
+}
+.nx-carousel-controls {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 28px var(--nx-pad) 0;
+}
+.nx-carousel[data-enhanced] .nx-carousel-controls {
+  display: flex;
+}
+.nx-round {
+  width: 56px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid var(--nx-white);
+  background: transparent;
+  color: var(--nx-white);
+  font-size: 22px;
+}
+.nx-round:hover:not(:disabled) {
+  background: var(--nx-white);
+  color: var(--nx-ink);
+}
+.nx-round:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.nx-drag-badge {
+  display: none;
+  margin-left: auto;
+  width: 96px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nx-white);
+  color: var(--nx-ink);
+  place-items: center;
+  align-content: center;
+  font:
+    700 11px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.3s var(--nx-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nx-drag-badge {
+    display: grid;
+  }
+}
+.nx-carousel[data-dragging] .nx-drag-badge {
+  transform: scale(0.86) rotate(-10deg);
+  background: var(--nx-red);
+  color: var(--nx-white);
+}
+/* 3D poster lean, driven by each card's position in the scroller (CSS only) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nx-card {
+      animation: nx-lean linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
+@keyframes nx-lean {
+  0% {
+    transform: rotateY(-38deg) translateZ(-120px) scale(0.92);
+  }
+  32%,
+  68% {
+    transform: none;
+  }
+  100% {
+    transform: rotateY(38deg) translateZ(-120px) scale(0.92);
+  }
+}
+@media (max-width: 760px) {
+  .nx-track {
+    grid-auto-columns: 84vw;
+    gap: 16px;
+  }
+  .nx-platform {
+    margin-top: -90px;
+  }
+}
+
+/* ---------- Scene 3: the rest of the collection ---------- */
+.nx-collection.project-archive {
+  background:
+    radial-gradient(circle, rgb(14 14 13 / 0.07) 1px, transparent 1.6px) 0 0 /
+      7px 7px,
+    var(--nx-paper);
+  padding: 0 var(--nx-pad) 120px;
+}
+.nx-stripe-horizon {
+  height: 34px;
+  margin: 0 calc(var(--nx-pad) * -1) 64px;
+  background:
+    linear-gradient(var(--nx-ink) 0 6px, transparent 6px),
+    repeating-linear-gradient(
+      0deg,
+      var(--nx-ink) 0 4px,
+      var(--nx-white) 4px 8px
+    );
+}
+.nx-collection > h2 {
+  font-size: clamp(46px, 8vw, 120px);
+  line-height: 0.95;
+  margin-bottom: 22px;
+}
+.nx-collection .archive-deck {
+  font-size: clamp(18px, 1.6vw, 21px);
+  color: var(--nx-ink);
+}
+.nx-collection .archive-help,
+.nx-collection .folder-count {
+  color: var(--nx-muted);
+}
+.nx-collection .filters button {
+  border-radius: 999px;
+  border: 1.5px solid var(--nx-ink);
+  background: transparent;
+  color: var(--nx-ink);
+  padding: 9px 18px;
+  font-weight: 600;
+}
+.nx-collection .filters button[aria-pressed="true"] {
+  background: var(--nx-ink);
+  color: var(--nx-white);
+}
+.nx-collection .folder-caption {
+  font-size: 11px;
+  color: var(--nx-muted);
+}
+.nx-collection .folder-caption a {
+  color: var(--nx-ink);
+  font-weight: 600;
+}
+.nx-collection .archive-back {
+  font-weight: 600;
+}
+
+/* ---------- Scene 4: about + colonnade ---------- */
+.nx-about {
+  background: var(--nx-white);
+}
+.nx-about-inner {
+  padding: clamp(56px, 8vw, 110px) var(--nx-pad) clamp(72px, 9vw, 130px);
+}
+.nx-about h2 {
+  font-size: clamp(46px, 8vw, 120px);
+  line-height: 0.92;
+}
+.nx-about-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 44ch));
+  gap: 24px 56px;
+  margin: 40px 0 72px;
+  font-size: 18px;
+}
+.nx-about-columns p {
+  margin: 0;
+}
+.nx-colonnade {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  /* the floor the columns stand on */
+  background: linear-gradient(var(--nx-ink), var(--nx-ink)) bottom / 100% 3px
+    no-repeat;
+}
+.nx-column {
+  display: grid;
+}
+.nx-capital {
+  height: 26px;
+  margin: 0 -14px;
+  background: linear-gradient(
+    var(--nx-ink) 0 8px,
+    transparent 8px 12px,
+    var(--nx-ink) 12px
+  );
+}
+.nx-shaft {
+  min-height: clamp(300px, 32vw, 430px);
+  display: grid;
+  align-content: end;
+  gap: 12px;
+  padding: 30px 26px;
+  border-inline: 2px solid var(--nx-ink);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--nx-white) 0 22px,
+    #e6e6e1 22px 24px
+  );
+  transform-origin: 50% 100%;
+}
+.nx-column-no {
+  font:
+    700 13px "Geist Mono Variable",
+    monospace;
+  color: var(--nx-red);
+}
+.nx-shaft h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1;
+}
+.nx-shaft p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--nx-white);
+  color: var(--nx-muted);
+}
+.nx-base {
+  height: 22px;
+  margin: 0 -22px;
+  background: var(--nx-ink);
+}
+@media (max-width: 760px) {
+  .nx-about-columns,
+  .nx-colonnade {
+    grid-template-columns: 1fr;
+  }
+  .nx-colonnade {
+    gap: 40px;
+    background: none;
+  }
+  .nx-shaft {
+    min-height: 0;
+  }
+  .nx-capital,
+  .nx-base {
+    margin-inline: -8px;
+  }
+}
+
+/* ---------- Scene 5: experience + education ---------- */
+.nx-record {
+  background: var(--nx-cobalt);
+  color: var(--nx-white);
+}
+.nx-record-inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px clamp(32px, 6vw, 96px);
+  padding: clamp(64px, 9vw, 120px) var(--nx-pad);
+}
+.nx-record h2 {
+  font-size: clamp(40px, 5.5vw, 76px);
+  line-height: 1;
+  margin-bottom: 36px;
+}
+.nx-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 30px;
+  display: grid;
+  gap: 38px;
+  position: relative;
+}
+.nx-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgb(251 251 250 / 0.6);
+  transform-origin: top;
+  transform: scaleY(var(--nx-line, 1));
+}
+.nx-timeline li {
+  position: relative;
+}
+.nx-timeline li::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 3px;
+  width: 16px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nx-cobalt);
+  border: 2px solid var(--nx-white);
+}
+.nx-when {
+  font:
+    600 13px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.06em;
+}
+.nx-timeline h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.1;
+  margin: 8px 0 6px;
+}
+.nx-timeline p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.nx-timeline small {
+  font-size: 14px;
+  opacity: 0.85;
+}
+.nx-timeline .nx-detail {
+  margin-top: 10px;
+  max-width: 52ch;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .nx-record-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Scene 6: contact ---------- */
+.nx-contact {
+  background: var(--nx-white);
+}
+.nx-contact-inner {
+  padding: clamp(64px, 10vw, 140px) var(--nx-pad) clamp(64px, 8vw, 110px);
+}
+.nx-contact h2 {
+  font-size: clamp(54px, 11vw, 180px);
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  margin-bottom: 48px;
+}
+.nx-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  margin-top: 36px;
+  font-weight: 600;
+}
+.nx-contact-links a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.nx-contact-links span {
+  color: var(--nx-muted);
+  font-weight: 500;
+}
+.nx-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px var(--nx-pad) 96px;
+  border-top: 2px solid var(--nx-ink);
+  font:
+    600 12px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.08em;
+}
+.nx-footer a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 761px) {
+  .nx-footer {
+    padding-bottom: 28px;
+  }
+}
+
+/* ---------- Case pages ---------- */
+.nx-case-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+  min-height: 86dvh;
+  padding: 110px var(--nx-pad) 72px;
+  background: var(--nx-ink);
+  color: var(--nx-white);
+}
+.nx-case-hero .nx-kicker {
+  color: var(--nx-muted-dark);
+  text-transform: uppercase;
+}
+.nx-case-hero h1 {
+  font-size: clamp(48px, 7.5vw, 116px);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+.nx-case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+}
+.nx-case-art {
+  --tone: var(--nx-red);
+  aspect-ratio: 3 / 2;
+  border: 10px solid var(--nx-red);
+}
+.nx-case-art .technical-art {
+  color: var(--nx-white);
+}
+.nx-case-notes {
+  background: var(--nx-white);
+}
+.nx-access {
+  margin: 0;
+  padding: 28px var(--nx-pad) 0;
+  max-width: 80ch;
+  color: var(--nx-muted);
+}
+.nx-case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  padding: 24px var(--nx-pad) 32px;
+}
+.nx-case-grid section {
+  padding: 28px 0;
+  border-top: 2px solid var(--nx-ink);
+}
+.nx-case-grid section:first-child {
+  grid-column: 1 / -1;
+}
+.nx-case-grid h2,
+.nx-built h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  margin-bottom: 12px;
+}
+.nx-case-grid p {
+  margin: 0;
+  font-size: 17px;
+  max-width: 62ch;
+}
+.nx-built {
+  padding: 8px var(--nx-pad) 72px;
+}
+.nx-built ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nx-built li {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--nx-ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 860px) {
+  .nx-case-hero,
+  .nx-case-grid {
+    grid-template-columns: 1fr;
+  }
+  .nx-case-hero {
+    padding-top: 96px;
+  }
+}
+
+/* ---------- Motion layer (added) ---------- */
+.nx-hero-name > span,
+.nx-contact h2 span {
+  display: block;
+  will-change: transform;
+}
+.nx-badge {
+  position: relative;
+}
+.nx-badge-ring {
+  position: absolute;
+  inset: -22px;
+  width: calc(100% + 44px);
+  height: calc(100% + 44px);
+  overflow: visible;
+  pointer-events: none;
+}
+.nx-badge-ring text {
+  fill: var(--nx-white);
+  font:
+    600 13.5px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.12em;
+}
+.nx-hero .nx-badge {
+  margin: 22px 0 0 22px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero intro: runs from the first frame, name stays readable throughout. */
+  .nx-name-b {
+    animation: nx-rise-in 0.9s var(--nx-ease) 0.15s backwards;
+  }
+  .nx-hero-copy .nx-kicker {
+    animation: nx-fade-up 0.7s var(--nx-ease) 0.05s both;
+  }
+  .nx-hero-copy .nx-hero-line {
+    animation: nx-fade-up 0.8s var(--nx-ease) 0.35s backwards;
+  }
+  .nx-hero-copy .nx-badge {
+    animation: nx-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s backwards;
+  }
+  .nx-badge-ring {
+    animation: nx-spin 16s linear infinite;
+  }
+  .nx-badge:hover .nx-badge-ring {
+    animation-duration: 5s;
+  }
+  .nx-badge-arrow {
+    animation: nx-bob 1.6s ease-in-out infinite;
+  }
+  .nx-scene.nx-cut::after {
+    animation-duration: 380ms;
+  }
+  .nx-scene.nx-cut .nx-cut-title {
+    animation-duration: 380ms;
+  }
+}
+@keyframes nx-rise-in {
+  from {
+    transform: translateY(45%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+@keyframes nx-fade-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@keyframes nx-pop {
+  from {
+    transform: scale(0.4) rotate(-40deg);
+    opacity: 0;
+  }
+}
+@keyframes nx-slide-in {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+@keyframes nx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes nx-bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+/* "Hold & drag" badge follows the pointer over the carousel */
+.nx-carousel[data-follow] .nx-drag-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  transform: translate3d(var(--bx, 0), var(--by, 0), 0);
+  transition:
+    transform 0.18s ease-out,
+    background 0.2s,
+    color 0.2s;
+}
+.nx-carousel[data-follow][data-dragging] .nx-drag-badge {
+  transform: translate3d(var(--bx, 0), var(--by, 0), 0) scale(0.84)
+    rotate(-10deg);
+}
+
+/* Hero actions: work badge + résumé download */
+.nx-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px 44px;
+}
+.nx-resume-link {
+  display: inline-grid;
+  gap: 2px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(251 251 250 / 0.7);
+  color: var(--nx-white);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.nx-resume-link small {
+  font:
+    500 11px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--nx-muted-dark);
+}
+.nx-resume-link:hover {
+  background: var(--nx-white);
+  color: var(--nx-ink);
+}
+.nx-resume-link:hover small {
+  color: var(--nx-muted);
+}
+
+/* ---------- Hinge (SceneHinge.tsx) ---------- */
+.nx-fold-name {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  font-weight: 800;
+  font-size: clamp(44px, 11vw, 190px);
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--nx-white);
+}
+.nx-fold-name span {
+  display: block;
+}
+.nx-fold-name span:last-child {
+  color: var(--nx-red);
+  -webkit-text-stroke: 0;
+}
+.nx-leaves {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  perspective: 1800px;
+}
+.nx-leaf {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+.nx-leaf-left {
+  clip-path: inset(0 50% 0 0);
+  transform-origin: 0% 50%;
+}
+.nx-leaf-right {
+  clip-path: inset(0 0 0 50%);
+  transform-origin: 100% 50%;
+}
+/* The centre seam reads as the hinge line */
+.nx-leaf-left::after,
+.nx-leaf-right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: rgb(251 251 250 / 0.14);
+}
+.nx-leaf-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--nx-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.nx-hero[data-hinge] .nx-hero-actions {
+  position: relative;
+  z-index: 3;
+}
+.nx-hero[data-hinge] {
+  isolation: isolate;
+}
+
+/* ---------- Cross-document view transitions (feature 4a) ----------
+   Full page loads keep native Back behaviour; the browser pairs elements
+   with the same view-transition-name (shot-<slug>) across the two pages
+   and morphs the featured card art into the case-page hero art. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 480ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+}
+
+/* ---------- Stripe blind cuts (4c) ---------- */
+.nx-blinds {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nx-blinds {
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(100%, 100vh);
+    z-index: 4;
+    display: grid;
+    grid-template-rows: repeat(9, 1fr);
+    pointer-events: none;
+  }
+  .nx-blinds span {
+    transform-origin: 50% 0%;
+    background: var(--nx-ink);
+  }
+  .nx-blinds[data-tone="paper"] span {
+    background: var(--nx-white);
+  }
+  /* Only shown once JS drives them, so no-JS readers never see bars. */
+  .nx-blinds span {
+    transform: scaleY(0);
+  }
+}
+
+/* SplitText line masks (4b) use overflow: clip; let descenders (p, j, g)
+   paint past the line box so tight display line-heights never cut them. */
+.nx-scene h2 > div {
+  overflow-clip-margin: 0.22em;
+}
+
+/* ---------- ⌘K command palette (4d) ---------- */
+.nx-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 999px;
+  color: var(--nx-white);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgb(251 251 250 / 0.28);
+  margin-right: 4px;
+}
+.nx-search-trigger kbd {
+  font:
+    500 11px "Geist Mono Variable",
+    monospace;
+  color: var(--nx-muted-dark);
+}
+.nx-palette {
+  width: min(640px, calc(100vw - 32px));
+  margin: 12vh auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--nx-ink);
+  color: var(--nx-white);
+  box-shadow:
+    0 0 0 1px rgb(251 251 250 / 0.16),
+    0 30px 80px rgb(0 0 0 / 0.5);
+}
+.nx-palette::backdrop {
+  background: rgb(14 14 13 / 0.6);
+  backdrop-filter: blur(4px);
+}
+.nx-palette-box {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: min(70vh, 620px);
+}
+.nx-palette-input {
+  width: 100%;
+  padding: 20px 22px;
+  border: 0;
+  border-bottom: 1px solid rgb(251 251 250 / 0.14);
+  background: transparent;
+  color: var(--nx-white);
+  font:
+    500 18px "Geist Variable",
+    sans-serif;
+  outline: none;
+}
+.nx-palette-input::placeholder {
+  color: var(--nx-muted-dark);
+}
+.nx-palette-list {
+  overflow-y: auto;
+  padding: 8px;
+}
+.nx-palette-group {
+  margin: 10px 12px 6px;
+  font:
+    600 11px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nx-muted-dark);
+}
+.nx-palette-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.nx-palette-item small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--nx-muted-dark);
+  text-align: right;
+}
+.nx-palette-item[aria-selected="true"] {
+  background: var(--nx-white);
+  color: var(--nx-ink);
+}
+.nx-palette-item[aria-selected="true"] small {
+  color: var(--nx-muted);
+}
+.nx-palette-empty {
+  margin: 18px 14px;
+  color: var(--nx-muted-dark);
+}
+.nx-palette-foot {
+  margin: 0;
+  padding: 12px 22px;
+  border-top: 1px solid rgb(251 251 250 / 0.14);
+  font:
+    500 11px "Geist Mono Variable",
+    monospace;
+  color: var(--nx-muted-dark);
+}
+@media (max-width: 760px) {
+  .nx-search-trigger kbd {
+    display: none;
+  }
+  .nx-search-trigger {
+    padding: 9px 11px;
+    margin-right: 0;
+  }
+}
+
+/* ---------- Engineering status strip (4e) ---------- */
+.nx-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 14px var(--nx-pad);
+  border-top: 2px solid var(--nx-ink);
+  font:
+    500 12px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.04em;
+  color: var(--nx-muted);
+}
+.nx-status + .nx-footer {
+  border-top-width: 1px;
+}
+
+/* ---------- Timeline role detail (4f) ---------- */
+.nx-role-detail {
+  margin-top: 12px;
+  max-width: 58ch;
+}
+.nx-role-detail summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(251 251 250 / 0.6);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.nx-role-detail summary::-webkit-details-marker {
+  display: none;
+}
+.nx-role-detail summary::after {
+  content: "+";
+  font-weight: 400;
+}
+.nx-role-detail[open] summary::after {
+  content: "\2212";
+}
+.nx-role-detail summary:hover {
+  background: var(--nx-white);
+  color: var(--nx-cobalt);
+}
+.nx-role-detail ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.nx-timeline .nx-role-detail li::before {
+  display: none;
+}
+/* Smooth open/close where the browser can animate details content. */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .nx-role-detail {
+      interpolate-size: allow-keywords;
+    }
+    .nx-role-detail::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.35s var(--nx-ease),
+        content-visibility 0.35s allow-discrete;
+    }
+    .nx-role-detail[open]::details-content {
+      height: auto;
+    }
+  }
+}
+
+/* ---------- Footer reveal (4g) ----------
+   <main> sits above the footer with an opaque background; the footer is
+   sticky to the viewport bottom underneath it, so it is uncovered as the
+   last scene scrolls away. Pure CSS, no JS. */
+.nx > main:not(.nx-404) {
+  position: relative;
+  z-index: 1;
+  background: var(--nx-paper);
+}
+.nx-reveal {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  background: var(--nx-ink);
+  color: var(--nx-white);
+}
+.nx-reveal-mark {
+  margin: 0;
+  padding: clamp(48px, 7vw, 96px) var(--nx-pad) clamp(28px, 4vw, 48px);
+  font-size: clamp(40px, 8.4vw, 136px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+.nx-reveal .nx-status {
+  color: var(--nx-muted-dark);
+  border-top-color: rgb(251 251 250 / 0.2);
+}
+.nx-reveal .nx-footer {
+  border-top-color: rgb(251 251 250 / 0.2);
+}
+
+/* ---------- 404 (4g) ---------- */
+.nx-404 {
+  min-height: 100dvh;
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  padding: 120px var(--nx-pad) 80px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(251 251 250 / 0.04) 0 2px,
+      transparent 2px 6px
+    ),
+    var(--nx-ink);
+  color: var(--nx-white);
+}
+.nx-404 .nx-404-code {
+  margin: 0;
+  max-width: none;
+  color: var(--nx-white);
+  font-size: clamp(120px, 28vw, 360px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+}
+.nx-404 h1 {
+  font-size: clamp(28px, 4vw, 52px);
+  line-height: 1.05;
+}
+.nx-404 p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 18px;
+  color: var(--nx-muted-dark);
+}
+.nx-404-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  align-items: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nx-404-code {
+    animation:
+      nx-rgb 0.45s steps(1, end) 0.2s backwards,
+      nx-404-flicker 6s steps(1, end) 1s infinite;
+  }
+}
+@keyframes nx-404-flicker {
+  0%,
+  96%,
+  100% {
+    transform: none;
+    text-shadow: none;
+  }
+  97% {
+    transform: translateX(-4px);
+    text-shadow:
+      4px 0 var(--nx-red),
+      -4px 0 var(--nx-cobalt);
+  }
+  98% {
+    transform: translateX(3px);
+    text-shadow: -3px 0 var(--nx-red);
+  }
+}
+
+/* Hero credential line (reviewer item 1) */
+.nx-hero-cred {
+  margin: 0 0 32px;
+  max-width: 52ch;
+  font:
+    500 14px "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--nx-muted-dark);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nx-hero-copy .nx-hero-cred {
+    animation: nx-fade-up 0.8s var(--nx-ease) 0.45s backwards;
+  }
+}
+
+/* ---------- Section doors (SceneDoor + SceneHinge) ----------
+   Hidden unless JS + motion enabled them, so they never add scroll length
+   for no-JS or reduced-motion visitors. */
+.nx-door {
+  display: none;
+}
+.nx[data-doors] .nx-door {
+  display: block;
+  position: relative;
+  height: 45vh;
+  min-height: 300px;
+  overflow: clip;
+  perspective: 1800px;
+  background: var(--nx-ink);
+}
+.nx-door-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  visibility: hidden;
+  font-weight: 800;
+  font-size: clamp(40px, 8.5vw, 140px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  /* Solid, high-contrast type (HR review): white on ink is ~18:1. */
+  color: var(--nx-white);
+}
+.nx-door-title span {
+  display: block;
+}
+.nx-door-fact {
+  display: block;
+  margin-top: 0.9em;
+  font:
+    500 clamp(13px, 1.3vw, 16px) "Geist Mono Variable",
+    monospace;
+  letter-spacing: 0.06em;
+  color: var(--nx-muted-dark);
+}
+.nx-door-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  backface-visibility: hidden;
+  will-change: transform;
+  background: var(--door, var(--nx-ink));
+}
+.nx-door-left {
+  left: 0;
+  transform-origin: 0% 50%;
+  box-shadow: inset -1px 0 0 rgb(128 128 128 / 0.35);
+}
+.nx-door-right {
+  right: 0;
+  transform-origin: 100% 50%;
+  box-shadow: inset 1px 0 0 rgb(128 128 128 / 0.35);
+}
+.nx-door[data-from="ink"] {
+  --door: var(--nx-ink);
+}
+.nx-door[data-from="paper"] {
+  --door: var(--nx-paper);
+}
+.nx-door[data-from="white"] {
+  --door: var(--nx-white);
+}
+.nx-door[data-from="cobalt"] {
+  --door: var(--nx-cobalt);
+}
+/* Ink leaves get the featured scene's stripe curtain so they read as it. */
+.nx-door[data-from="ink"] .nx-door-leaf {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--nx-ink) 0 22px,
+    #3a3a37 22px 44px
+  );
+}
+@media (max-width: 760px) {
+  .nx[data-doors] .nx-door {
+    height: 40vh;
+    min-height: 260px;
+  }
+}
+
+/* Phone nav fit: "More projects" is longer than "Folders". The SV wordmark
+   already links home, so the Home pill is dropped on narrow screens. */
+@media (max-width: 760px) {
+  .nx-pill-nav a[href$="#home"] {
+    display: none;
+  }
+  .nx-pill-nav {
+    white-space: nowrap;
+  }
+  .nx-pill-nav a {
+    padding: 9px 9px;
+  }
+}

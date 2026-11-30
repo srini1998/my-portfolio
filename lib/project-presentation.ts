@@ -31,6 +31,13 @@ export const presentations: Record<
     visual: "code",
     category: "AI evaluation",
   },
+  "Redis Rate Limiter": {
+    name: "Rate Limiter",
+    summary:
+      "Send one burst to six rate limiters and see who each lets through, even with skewed clocks.",
+    visual: "signal",
+    category: "Backend systems",
+  },
   "MLOps Pipeline": {
     name: "Current",
     summary:
@@ -86,13 +93,6 @@ export const presentations: Record<
       "Replay a real Formula 1 race and keep the timing answers right when events arrive twice or late.",
     visual: "data",
     category: "Data engineering",
-  },
-  "Redis Rate Limiter": {
-    name: "Rate Limiter",
-    summary:
-      "Send one burst to six rate limiters and see who each lets through, even with skewed clocks.",
-    visual: "signal",
-    category: "Backend systems",
   },
   "RAG Q&A Pipeline": {
     name: "Document Q&A",

@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./nocturno.css";
 import { PortfolioLanguage } from "@/components/PortfolioLanguage";
 import { RingCursor } from "@/components/RingCursor";
 export const metadata: Metadata = {
-  title: "Srinivas Venigalla — AI & Systems Engineering",
+  title: "Krishna Sai Srinivas Venigalla — AI & Systems Engineering",
   description:
     "Software engineer building useful tools with AI, backend systems and data. Explore working demos, source code and engineering case studies.",
   openGraph: {
-    title: "Srinivas Venigalla — Software Engineer",
+    title: "Krishna Sai Srinivas Venigalla — Software Engineer",
     description: "AI / ML · Backend · Reliability",
     url: "https://my-portfolio-three-omega-46.vercel.app",
-    siteName: "Srinivas Venigalla Portfolio",
+    siteName: "Krishna Sai Srinivas Venigalla Portfolio",
   },
 };
 export default function RootLayout({

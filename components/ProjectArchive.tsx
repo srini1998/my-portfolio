@@ -26,9 +26,15 @@ export function ProjectFolders() {
         (filter === "Live demos" ? !!p.demo : p.status === "archive"),
     );
   return (
-    <section className="project-archive" id="folders">
-      <p className="eyebrow">06—{rankedProjects.length} / THE REST OF THE COLLECTION</p>
-      <h2>More projects.</h2>
+    <section
+      className="nx-scene nx-collection project-archive"
+      id="folders"
+      data-scene
+      data-cut="door"
+    >
+      <span id="archive" aria-hidden="true" />
+      <div className="nx-stripe-horizon" aria-hidden="true" />
+      <h2 className="nx-cut-title">More projects.</h2>
       <p className="archive-deck">
         More systems to explore. Open a folder for the case study, a working
         demo when available, and the code behind it.
