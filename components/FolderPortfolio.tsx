@@ -103,7 +103,7 @@ export function FolderPortfolio() {
                 <span>
                   Download résumé <span aria-hidden="true">↓</span>
                 </span>
-                <small>PDF, 1 page</small>
+                <small>PDF, 2 pages</small>
               </a>
             </div>
           </div>

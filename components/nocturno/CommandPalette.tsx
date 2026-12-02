@@ -25,7 +25,7 @@ export function CommandPalette({ base = "" }: { base?: "" | "/" }) {
       id: "l-resume",
       group: "Links",
       label: "Résumé (PDF)",
-      hint: "1 page",
+      hint: "2 pages",
       keywords: "resume cv pdf download",
       href: "/resume.pdf",
     },
